@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <cassert>
 #include <chrono>
+#include <arm_neon.h>
 
 class M4 {
     private:
@@ -67,8 +68,9 @@ class M4 {
                    int k = i;
                    int l = j;
                    float r = .0;
-                   while(k < y && l < b.x) 
-                       r += data[i][k++] * b[l++][j];
+                   for(int k = 0; k < y; k++)
+                       r += data[i][k] * b[k][j];
+                    
                    c[i][j] = r;
                }
 
