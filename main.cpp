@@ -66,12 +66,12 @@ class M4 {
             for(int i = 0; i < x; i++){
                for(int j = 0; j < b.y; j++){
                    float r = .0;
-                   for(int k = 0; k < (y / 4); k+=4) {
+                   for(int k = 0; k < y; k+=4) {
                        r += ((data[i][k] * b[k][j]) + 
                 				(data[i][k+1] * b[k+1][j]) +
                 				(data[i][k+2] * b[k+2][j]) +
                 				(data[i][k+3] * b[k+3][j]));
-		   }
+		            }
                     
                    c[i][j] = r;
                }
