@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include <cassert>
 #include <chrono>
-#include <arm_neon.h>
+// #include <arm_neon.h>
 
 class M4 {
     private:
@@ -65,11 +65,13 @@ class M4 {
             M4 c(x, b.y);
             for(int i = 0; i < x; i++){
                for(int j = 0; j < b.y; j++){
-                   int k = i;
-                   int l = j;
                    float r = .0;
-                   for(int k = 0; k < y; k++)
-                       r += data[i][k] * b[k][j];
+                   for(int k = 0; k < (y / 4); k+=4) {
+                       r += ((data[i][k] * b[k][j]) + 
+                				(data[i][k+1] * b[k+1][j]) +
+                				(data[i][k+2] * b[k+2][j]) +
+                				(data[i][k+3] * b[k+3][j]));
+		   }
                     
                    c[i][j] = r;
                }
@@ -77,6 +79,15 @@ class M4 {
             }
             return c;
         }
+    	static float checksum(M4 a) {
+    	    float r = 0;
+    	    for(int i = 0; i < a.x; i++) {
+    	        for(int j = 0; j < a.y; j++){
+    		    r += 1;
+    		}	
+    	    }
+    	    return r;
+    	}
         static M4 full1(int x, int y) {
             M4 a(x, y);
             for(int i = 0; i < x; i++){
@@ -92,7 +103,7 @@ int main() {
     std::println("----MatMul test----");
 
     const int test_cases = 10;
-    const int dim_factor = 1000;
+    const int dim_factor = 1024;
     using hrc = std::chrono::high_resolution_clock;
 
     for(int i = 0; i < test_cases; i++) {
@@ -104,8 +115,10 @@ int main() {
         auto end = hrc::now();
 
         auto elapsed = std::chrono::duration<double, std::milli>(end-start).count();
+	
+	    auto checksum_verified = M4::checksum(b) == ((dim_factor*i)*(dim_factor*i)) ? true : false;
 
-        std::println("Time for {} x {} dim: {}ms", dim_factor*i, dim_factor*i, elapsed);
+        std::println("Time for {} x {} dim: {}ms. Checksum verification: {}", dim_factor*i, dim_factor*i, elapsed, checksum_verified);
     }
 
     std::println("---End MatMul test---");

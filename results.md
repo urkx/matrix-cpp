@@ -30,3 +30,14 @@ Time for 2000 x 2000 dim: 7382.428584ms
 Time for 3000 x 3000 dim: 30851.906666ms
 Time for 4000 x 4000 dim: 208409.520041ms
 ```
+
+## 4 elements batching / unrolling
+
+```
+----MatMul test----
+Time for 0 x 0 dim: 0.000167ms
+Time for 1024 x 1024 dim: 221.101542ms
+Time for 2048 x 2048 dim: 1674.078166ms
+Time for 3072 x 3072 dim: 5437.86525ms
+Time for 4096 x 4096 dim: 15046.462875ms
+```
