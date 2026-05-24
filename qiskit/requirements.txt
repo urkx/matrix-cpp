@@ -1,0 +1,6 @@
+qiskit
+jupyter
+sympy
+matplotlib
+pylatexenc
+numpy
