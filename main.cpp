@@ -39,7 +39,7 @@ class M4 {
                 throw std::overflow_error("Index out of bounds");
             }
         }
-        M4 operator+(M4 b) const {
+        M4 operator+(M4& b) const {
             assert((void("Not matching dimensions"), x == b.x && y == b.y));
             M4 c(x, y);
             for(int i = 0; i < x; i++){
@@ -49,7 +49,7 @@ class M4 {
             }
             return c;
         }
-        M4 operator-(M4 b) const {
+        M4 operator-(M4& b) const {
             assert((void("Not matching dimensions"), x == b.x && y == b.y));
             M4 c(x, y);
             for(int i = 0; i < x; i++){
@@ -59,7 +59,7 @@ class M4 {
             }
             return c;
         }
-        M4 operator*(M4 b) const
+        M4 operator*(M4& b) const
         {
             assert((void("Not matching dimensions"), y == b.x));
             M4 c(x, b.y);
